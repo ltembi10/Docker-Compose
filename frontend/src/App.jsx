@@ -12,6 +12,7 @@ function App() {
     cookTime: ''
   })
   const [loading, setLoading] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
 
   useEffect(() => {
     fetchRecipes()
@@ -58,6 +59,14 @@ function App() {
       console.error('Error adding recipe:', error)
     }
   }
+
+  // Keep only recipes whose name or ingredients match the search text
+  const normalizedSearch = searchTerm.trim().toLowerCase()
+  const filteredRecipes = recipes.filter((recipe) =>
+    normalizedSearch === '' ||
+    recipe.name.toLowerCase().includes(normalizedSearch) ||
+    recipe.ingredients.toLowerCase().includes(normalizedSearch)
+  )
 
   return (
     <div className="App">
@@ -107,12 +116,20 @@ function App() {
         </section>
 
         <section className="recipes-section">
-          <h2>All Recipes ({recipes.length})</h2>
+          <h2>All Recipes ({filteredRecipes.length})</h2>
+          <input
+            type="search"
+            className="search-input"
+            placeholder="Search by recipe name or ingredient"
+            aria-label="Search recipes"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
           {loading ? (
             <p>Loading recipes...</p>
           ) : (
             <div className="recipes-grid">
-              {recipes.map((recipe) => (
+              {filteredRecipes.map((recipe) => (
                 <div key={recipe.id} className="recipe-card">
                   <h3>{recipe.name}</h3>
                   <p className="cook-time">⏱️ {recipe.cookTime}</p>
@@ -135,6 +152,9 @@ function App() {
           {recipes.length === 0 && !loading && (
             <p className="no-recipes">No recipes yet. Add the first one above! 👆</p>
           )}
+          {recipes.length > 0 && filteredRecipes.length === 0 && !loading && (
+            <p className="no-recipes">No recipes match "{searchTerm}".</p>
+          )}
         </section>
       </main>
     </div>
@@ -142,3 +162,4 @@ function App() {
 }
 
 export default App
+
