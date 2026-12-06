@@ -295,3 +295,5 @@ AI tools were used throughout development for planning, learning, debugging, and
 
 - **Jira:** epics, user stories, and sprint planning, with completed work tracked in the board. (https://bmcu.atlassian.net/jira/software/projects/RSA/boards/2/backlog?selectedIssue=RSA-5)
 - **Confluence:** project proposal, progress and decisions, and an AI usage log. (https://bmcu.atlassian.net/wiki/x/EYAH)
+
+- Deployment verification update.
