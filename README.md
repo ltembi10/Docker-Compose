@@ -1,100 +1,91 @@
-# Recipe Sharing App
+# Recipe Sharing Application
 
-A full-stack web application for viewing, creating, searching, and sharing recipes. It is built with React and Node.js, containerized with Docker, tested automatically, and deployed to Google Cloud Run through a GitHub Actions pipeline.
+A full-stack web application for viewing, creating, searching, and sharing recipes. The application uses React for the frontend and Node.js with Express for the backend. It also uses Docker, GitHub Actions, and Google Cloud Run as part of the development and deployment process.
 
-**Live application:** https://recipe-frontend-856415311400.us-central1.run.app
-**Repository:** https://github.com/ltembi10/Docker-Compose
-**Jira project:** https://bmcu.atlassian.net/jira/software/projects/RSA/boards/2/backlog?selectedIssue=RSA-5
-**Confluence space:** https://bmcu.atlassian.net/wiki/x/EYAH
+**Live Application:** https://recipe-frontend-856415311400.us-central1.run.app
 
-> This project was built for a software development course. The goal was to practice modern development workflows: Git branching and pull requests, AI-assisted development, Docker, CI/CD, cloud deployment, and Agile planning with Jira and Confluence.
+**GitHub Repository:** https://github.com/ltembi10/Docker-Compose
 
----
+**Jira Project:** https://bmcu.atlassian.net/jira/software/projects/RSA/boards/2/backlog?selectedIssue=RSA-5
 
-## Table of Contents
+**Confluence:** https://bmcu.atlassian.net/wiki/x/EYAH
 
-1. [Project Overview](#project-overview)
-2. [Features](#features)
-3. [Tech Stack](#tech-stack)
-4. [Project Structure](#project-structure)
-5. [Running the Application Locally](#running-the-application-locally)
-6. [API Endpoints](#api-endpoints)
-7. [Testing](#testing)
-8. [Docker](#docker)
-9. [CI/CD Pipeline](#cicd-pipeline)
-10. [Google Cloud Deployment](#google-cloud-deployment)
-11. [Git Workflow](#git-workflow)
-12. [AI Usage](#ai-usage)
-13. [Challenges and Lessons Learned](#challenges-and-lessons-learned)
-14. [Project Status and Roadmap](#project-status-and-roadmap)
-15. [Planning and Documentation](#planning-and-documentation)
+This project was developed for a software development course. It provided an opportunity to practice full-stack development, Git workflows, AI-assisted development, Docker, automated testing, CI/CD, cloud deployment, and Agile project management.
 
 ---
 
-## Project Overview
+## 1. Project Overview
 
-Home cooks often struggle to find recipes that fit what they want to cook or the ingredients they already have. The Recipe Sharing App gives users a simple place to publish recipes and find them again, with search by recipe name or ingredient.
+The Recipe Sharing Application provides users with a simple way to create, view, and search for recipes.
 
-**Target users**
-- Home cooks and beginners looking for meal ideas
-- Students and busy people cooking on a budget
-- Anyone who wants an easy way to share their own recipes
+The main goal was to build an application where people can share recipes and find meal ideas by searching for recipe names or ingredients.
 
-## Features
+**Target users:**
+- Home cooks looking for meal ideas.
+- Students and busy people who want simple recipes.
+- People who want to share their own recipes.
 
-**Working now (MVP)**
-- View all recipes in an organized card layout
-- Create a recipe with a name, cook time, ingredients, and instructions
-- Search recipes by name or ingredient (not case sensitive)
-- Form validation on recipe submissions
-- Loading state while recipes are fetched
-- Recipes persist after refreshing the page [confirm how, see Data Storage below]
-- Automated backend and frontend tests
-- Automated build and deployment through GitHub Actions
+## 2. Features
 
-**Planned**
-- AI-powered recipe recommendations based on the ingredients a user has
-- Recipe editing and deleting from the interface
-- User accounts, favorites, and ratings
+### Completed Features
 
-### Data Storage
+- View recipes in an organized card layout.
+- Create recipes using a name, ingredients, cooking time, and instructions.
+- Search recipes by name or ingredient.
+- Case-insensitive recipe searching.
+- Form validation when submitting recipes.
+- Loading state while recipes are being retrieved.
+- Backend API for managing recipe information.
+- Docker configuration for the frontend and backend.
+- GitHub Actions workflow for automated testing and deployment.
+- Frontend deployment to Google Cloud Run.
 
-[Pick the one that is true and delete the other.]
+### Future Improvements
 
-- *Option A:* Recipes are stored in a JSON file in the backend container (`/app/data`). Locally this survives restarts when a Docker volume is mounted. On Cloud Run the filesystem is temporary, so recipes can reset when the service restarts or scales to zero.
+- AI-powered recipe recommendations based on available ingredients.
+- Editing and deleting recipes through the user interface.
+- User accounts and personal profiles.
+- Favorites and recipe ratings.
+- Additional frontend component tests.
 
-## Tech Stack
+## 3. Technology Stack
 
 | Area | Technology |
 |---|---|
 | Frontend | React, Vite, JavaScript, HTML, CSS |
-| Backend | Node.js, Express.js, REST API |
-| Containers | Docker, Docker Compose, Nginx (serves the built frontend) |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Containers | Docker, Docker Compose, Nginx |
 | CI/CD | GitHub Actions |
-| Cloud | Google Cloud Run, Google Container Registry |
-| Testing | Jest and Supertest (backend), Vitest (frontend) |
-| Tools | Git and GitHub, Visual Studio Code, Jira, Confluence |
-| AI tools | [List the tools you actually used, e.g. ChatGPT, Claude, GitHub Copilot] |
+| Cloud | Google Cloud Run |
+| Testing | Jest, Supertest, Vitest |
+| Version Control | Git and GitHub |
+| Project Management | Jira and Confluence |
+| Development Tools | Visual Studio Code, ChatGPT, Claude AI |
 
-## Project Structure
+## 4. Project Structure
 
-```
+The project is organized into separate frontend and backend folders.
+
+```text
 Docker-Compose/
-├── .github/workflows/
-│   └── deploy.yml              # CI/CD pipeline
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── backend/
-│   ├── api.test.js             # Backend API tests (Jest + Supertest)
+│   ├── test/
+│   │   └── api.test.js
 │   ├── database.js
-│   ├── server.js               # Express API
+│   ├── server.js
 │   ├── Dockerfile
 │   └── .dockerignore
 ├── frontend/
 │   ├── src/
-│   │   ├── App.jsx             # Main React component
+│   │   ├── App.jsx
 │   │   ├── App.css
-│   │   ├── recipeSearch.js     # Search filter logic
+│   │   ├── recipeSearch.js
 │   │   └── recipeSearch.test.js
-│   ├── App.test.jsx            # Frontend utility tests (Vitest)
+│   ├── App.test.jsx
 │   ├── Dockerfile
 │   └── .dockerignore
 ├── docker-compose.yml
@@ -103,197 +94,288 @@ Docker-Compose/
 └── README.md
 ```
 
-## Running the Application Locally
+## 5. Running the Application Locally
 
-### With Docker (recommended)
+### Using Docker
 
-**Requirements:** Docker Desktop, running.
+Docker Compose can be used to run the frontend and backend together.
+
+**Requirements:**
+- Docker Desktop installed and running.
+- Git installed.
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/ltembi10/Docker-Compose.git
+```
+
+Open the project folder:
+
+```bash
 cd Docker-Compose
+```
+
+Build and start the application:
+
+```bash
 docker compose up --build
 ```
 
-Then open:
-- Frontend: `http://localhost:[FRONTEND_PORT from docker-compose.yml]`
-- Backend API: `http://localhost:[BACKEND_PORT]/api/recipes`
+The frontend and backend will run using the ports configured in `docker-compose.yml`.
 
-Stop everything with `Ctrl + C`, then `docker compose down`.
+To stop the application, press `Ctrl + C` and run:
 
-### Without Docker
+```bash
+docker compose down
+```
 
-**Requirements:** Node.js 20 (18 or newer also works) and npm.
+### Running Without Docker
 
-1. Start the backend:
-   ```bash
-   cd backend
-   npm install
-   npm start
-   ```
-   The API runs on `http://localhost:[BACKEND_PORT]`.
+**Requirements:**
+- Node.js
+- npm
 
-2. In a new terminal, start the frontend:
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-   Open the address shown in the terminal.
+First, start the backend:
 
-3. Check that it works: add a recipe with the form, refresh the page, try the search box, and visit `/api/recipes` on the backend to see the stored data.
+```bash
+cd backend
+npm install
+npm start
+```
 
-The frontend reads the backend address from the `VITE_API_URL` environment variable. If it isn't set, it uses `http://localhost:5000`. In Docker, this value is passed at build time as a build argument.
+Then open a second terminal and start the frontend:
 
-## API Endpoints
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local frontend address displayed in the terminal.
+
+The frontend uses the `VITE_API_URL` environment variable to communicate with the backend. If no value is provided, the application uses its configured local default.
+
+## 6. API Endpoints
+
+The backend provides REST API endpoints for working with recipes.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/recipes` | Get all recipes |
-| GET | `/api/recipes/:id` | Get one recipe |
-| POST | `/api/recipes` | Create a recipe |
+| GET | `/api/recipes` | Retrieve all recipes |
+| GET | `/api/recipes/:id` | Retrieve one recipe |
+| POST | `/api/recipes` | Create a new recipe |
 | DELETE | `/api/recipes/:id` | Delete a recipe |
-| GET | `/api/health` | Health check |
+| GET | `/api/health` | Check API health |
 
-**Example recipe**
-```json
-{
-  "name": "Pasta",
-  "ingredients": "Pasta\nGround beef\nTomato sauce",
-  "instructions": "Cook the pasta, prepare the sauce, and combine.",
-  "cookTime": "25 minutes"
-}
-```
-> Check this example against what your API really accepts, especially the format of `ingredients` and `cookTime`.
+The API allows the frontend to communicate with the backend and retrieve or submit recipe information.
 
-## Testing
+## 7. Testing
 
-**Backend (Jest + Supertest)**
-`backend/api.test.js` tests the API: retrieving recipes, creating recipes, validating input, retrieving by ID, handling a missing recipe, deleting recipes, and the health endpoint.
+Testing was included as part of the project to check application functionality.
 
-**Frontend (Vitest)**
-- `frontend/src/recipeSearch.test.js` has 6 unit tests for the search filter, which is the real function used by the app.
-- `frontend/App.test.jsx` contains utility-function tests (recipe validation and cooking time formatting). These test helper logic inside the test file, not the React component itself.
+### Backend Testing
 
-Component-level tests for `App.jsx` are not written yet and are on the roadmap.
+Jest and Supertest were used to create backend API tests.
 
-**Running the tests**
+The tests cover areas such as:
+- Retrieving recipes.
+- Creating recipes.
+- Validating recipe information.
+- Retrieving recipes by ID.
+- Handling missing recipes.
+- Deleting recipes.
+- Checking the health endpoint.
+
+**Testing limitation:** The backend test suite encountered a MongoDB connection issue when running through Jest. Although the tests were created, I was unable to resolve the connection issue and fully verify that the complete backend test suite passed before submission.
+
+### Frontend Testing
+
+Vitest was used for frontend unit testing.
+
+The project includes:
+- Six unit tests for the recipe search function.
+- Utility-function tests for recipe validation and cooking time formatting.
+
+Component-level tests for the main React application were not completed.
+
+### Testing Commands
+
+Backend:
+
 ```bash
-cd backend && npm test
-cd frontend && npm test
+cd backend
+npm test
 ```
 
-The CI pipeline runs both on every push and pull request. During development, a test was deliberately changed to fail, and the pipeline correctly stopped. Restoring the test made it pass again.
+Frontend:
 
-## Docker
+```bash
+cd frontend
+npm test
+```
 
-- `backend/Dockerfile`: Node 20 Alpine image. Installs production dependencies with `npm ci`, runs as the non-root `node` user, and exposes port 5000.
-- `frontend/Dockerfile`: two stages. Stage one builds the Vite app with Node 20 and takes the backend URL as the `VITE_API_URL` build argument. Stage two copies the built files into an Nginx image and serves them on port 80.
-- `.dockerignore` files in both folders keep `node_modules`, `.env`, and `.git` out of the images.
-- `docker-compose.yml` runs both services together.
+## 8. Docker and Containerization
 
-## CI/CD Pipeline
+Docker was used to package the frontend and backend into separate containers.
 
-Defined in `.github/workflows/deploy.yml`, with two jobs:
+**Backend Dockerfile:**
+- Uses a Node.js base image.
+- Installs project dependencies.
+- Runs the Express application.
 
-1. **test** (runs on every push and pull request to `main`): checks out the code, sets up Node.js 20, installs dependencies with `npm ci`, and runs the backend and frontend tests.
-2. **deploy** (runs only after tests pass, and only on a push to `main`, never on a pull request): authenticates to Google Cloud, builds and pushes the backend image, deploys it to Cloud Run, reads the backend URL, builds the frontend image with that URL, and deploys it to Cloud Run.
+**Frontend Dockerfile:**
+- Uses a multi-stage build.
+- Builds the React application with Vite.
+- Uses Nginx to serve the production frontend files.
 
-**Required GitHub secrets** (names only): `GCP_SA_KEY`, `GCP_PROJECT_ID`, `GCP_REGION`.
+**Docker Compose:**
 
-## Google Cloud Deployment
+Docker Compose was configured to run the frontend and backend services together.
 
-Two Cloud Run services:
-- `recipe-backend`: the API, on port 5000
-- `recipe-frontend`: the React app served by Nginx, on port 80
+The project also includes `.dockerignore` files to prevent unnecessary files from being included in the Docker images.
 
-Deployment can run through the GitHub Actions pipeline above, or manually with the Cloud Build files `cloudbuild-backend.yaml` and `cloudbuild-frontend.yaml`. A billing alert is set on the project to avoid unexpected charges.
+## 9. CI/CD Pipeline
 
-**Live application:** https://recipe-frontend-856415311400.us-central1.run.app
+A GitHub Actions workflow was created in:
 
-## Git Workflow
+`.github/workflows/deploy.yml`
 
-New work is done on feature branches and merged into `main` through pull requests, each with a descriptive commit message and a short description of what changed, why, and how it was tested.
+The workflow is designed to automate parts of the testing, building, and deployment process.
 
-| Branch | Purpose |
+The pipeline includes:
+
+1. Checking out the GitHub repository.
+2. Setting up the Node.js environment.
+3. Installing project dependencies.
+4. Running the configured frontend and backend tests.
+5. Building and deploying application services to Google Cloud Run when the required conditions are met.
+
+The deployment workflow uses GitHub repository secrets for Google Cloud authentication and configuration.
+
+The backend testing issue described in the Testing section means the complete automated test and deployment process was not fully verified in the final project state.
+
+## 10. Google Cloud Deployment
+
+Google Cloud Run was used to host the application.
+
+The project includes separate deployment configurations for the frontend and backend.
+
+The frontend is deployed and accessible online:
+
+**Live Frontend:**
+
+https://recipe-frontend-856415311400.us-central1.run.app
+
+The project also includes Cloud Build configuration files:
+
+- `cloudbuild-backend.yaml`
+- `cloudbuild-frontend.yaml`
+
+These files support the cloud build and deployment configuration.
+
+## 11. Git and GitHub Workflow
+
+Git and GitHub were used to manage the source code and track development changes.
+
+The development process included:
+- Creating feature branches for different improvements.
+- Making commits with descriptive messages.
+- Using pull requests to review changes.
+- Merging completed work into the main branch.
+- Using GitHub Actions to automate parts of the development workflow.
+
+Examples of development branches included:
+
+- `fix/ci-pipeline`
+- `chore/dockerfile-improvements`
+- `feature/recipe-search`
+- `fix/backend-test-import-path`
+- `docs/readme-update`
+
+## 12. AI-Assisted Development
+
+AI tools were used during development to help with planning, understanding errors, reviewing code, and improving the application.
+
+Examples of how AI supported the project included:
+
+| Area | How AI Helped |
 |---|---|
-| `fix/ci-pipeline` | Fixed the workflow so it deploys only on pushes to `main`, corrected the Vite config filename, and synced the lock files |
-| `chore/dockerfile-improvements` | Updated Dockerfiles to Node 20, switched to `npm ci`, and added `.dockerignore` files |
-| `feature/recipe-search` | Added the recipe search box and unit tests |
-| `fix/backend-test-import-path` | Fixed the backend test importing `server.js` from the wrong path |
-| `docs/readme-update` | Rewrote this README |
+| CI/CD | Helped identify workflow problems and improve the deployment process. |
+| Docker | Provided guidance on Dockerfiles and container configuration. |
+| Backend Testing | Helped interpret Jest errors and investigate incorrect file paths. |
+| Frontend Development | Assisted with the recipe search feature and unit tests. |
+| Git Workflow | Provided guidance on branches, commits, and pull requests. |
+| Documentation | Helped organize and improve the README and project documentation. |
 
-> Only list branches that were really merged, and check the names against your repository's Pull requests tab.
+AI suggestions were reviewed and adjusted during development. Changes were checked against the actual project files and application behavior.
 
-## AI Usage
+**Reflection:**
 
-AI tools were used throughout development for planning, learning, debugging, and reviewing code. Suggestions were always read, tested, and adjusted before being used.
+AI tools made it easier to understand unfamiliar technologies and work through development problems. However, not every suggestion worked immediately. I still needed to check file paths, review error messages, make changes, and test the application myself.
 
-**Tools used:** Claude AI
+## 13. Challenges and Lessons Learned
 
-**Specific examples** | Task | How AI helped | What I checked or changed myself |
-|---|---|---|
-| Fixing the Cloud Build files | Spotted indentation errors in the starter `cloudbuild-backend.yaml` and `cloudbuild-frontend.yaml` that would have failed with a parse error | Corrected the YAML, replaced the backend URL placeholder with my real Cloud Run URL, and checked that the deployment ran |
-| Reviewing the GitHub Actions workflow | Found that the pipeline deployed on pull requests, built the frontend before the backend URL existed, and used outdated action versions | Split the workflow into separate `test` and `deploy` jobs, limited deploys to pushes to `main`, reordered the steps, and confirmed the test job ran on a PR |
-| Diagnosing the failing CI test job | Explained from the log that `npm ci` failed because `package.json` and `package-lock.json` were out of sync | Regenerated both lock files (using Docker, since Node was not installed locally) and committed them together |
-| Catching a typo | Noticed from a screenshot that my config file was named `vite.congif.js` | Renamed it to `vite.config.js` and committed the fix |
-| Improving the Dockerfiles | Suggested Node 20, `npm ci`, a non-root user, and `.dockerignore` files | Built both images locally to confirm they worked, and moved the `.dockerignore` files to the correct folders after I put them in nested ones |
-| Reading a Jest failure | Identified from the CI log that `api.test.js` imported `../server` when `server.js` is in the same folder | Changed the import to `./server`, then ran the tests myself to confirm they passed |
-| Building the recipe search feature | Helped design the filter function, the search box, and six unit tests | Tried the feature in the browser with my own recipes and ran the tests before committing |
-| Learning the Git workflow | Walked me through branches, commits, and pull requests step by step, and helped write the PR descriptions | Created each branch, resolved path errors myself, and merged the pull requests after the checks passed |
-| Planning and documentation | Helped turn my notes into a full project proposal and a more detailed README | Edited both so they matched what I actually built, and removed anything I hadn't done |
+Several challenges came up during the development process.
 
-| Task | How AI helped | What I checked or changed myself |
-|---|---|---|
-| CI pipeline failures | Explained the `npm ci` error caused by `package-lock.json` being out of sync with `package.json` | Regenerated the lock files with Docker and confirmed the CI test job installed correctly |
-| Workflow design | Pointed out that the original workflow could deploy on pull requests and built the frontend before the backend URL existed | Split it into separate test and deploy jobs and reordered the steps |
-| Backend test failure | Helped read the Jest log and identify the wrong `require('../server')` path | Fixed the import and ran the tests myself |
-|
+| Challenge | Lesson Learned |
+|---|---|
+| Dependency and lock-file problems | Keep `package.json` and `package-lock.json` synchronized. |
+| Incorrect configuration file names | Check file names and locations carefully. |
+| CI/CD workflow problems | Separate testing and deployment steps and check when each should run. |
+| Docker configuration | Keep Dockerfiles and `.dockerignore` files in the correct folders. |
+| Backend testing issues | Read error messages carefully and investigate database connection problems. |
+| Git workflow | Use feature branches and descriptive commits to organize changes. |
 
-**Reflection:** AI sped up development and made unfamiliar tools easier to understand, especially when reading error messages. It was not always right the first time. File paths, folder locations, and tool versions often needed to be checked against the real project, which is why testing and reading the actual output remained essential.
+The project helped improve my understanding of full-stack development, debugging, containerization, automated workflows, and cloud deployment.
 
-## Challenges and Lessons Learned
+## 14. Project Status and Future Improvements
 
-| Challenge | What happened | How it was solved |
-|---|---|---|
-| Out-of-sync lock files | `npm ci` failed in CI because `package.json` listed packages missing from `package-lock.json` | Regenerated the lock files with `npm install` (run through Docker) and committed them together |
-| Misspelled config file | `vite.congif.js` was ignored by Vite | Renamed it to `vite.config.js` |
-| Pipeline deployed on pull requests | The original workflow ran the deploy steps for PRs | Split into `test` and `deploy` jobs, with deploy limited to pushes to `main` |
-| Wrong build order | The frontend was built before the backend URL existed | Deploy the backend first, read its URL, then build the frontend |
-| Wrong test import path | Backend tests failed with `Cannot find module '../server'` | Changed the import to `./server` |
-| Local tooling | `npm` was not installed locally and Docker Desktop was not running | Ran Node commands inside Docker and started Docker Desktop first |
-| Nested folders | `.dockerignore` files were created inside duplicate subfolders | Moved them next to their Dockerfiles |
+**Current Status:** The main application features have been developed, and the frontend is deployed and accessible through Google Cloud Run.
 
-**Lessons learned**
-- Automated tests are only useful if they actually run in CI. Several problems stayed hidden until the pipeline ran.
-- Commit `package.json` and `package-lock.json` together.
-- Small branches and pull requests make changes easy to review and easy to undo.
-- Check paths and folder locations before assuming code is wrong.
+### Completed
 
-## Project Status and Roadmap
+- React frontend.
+- Node.js and Express backend.
+- Recipe creation and viewing.
+- Recipe search by name and ingredient.
+- Backend API endpoints.
+- Dockerfiles and Docker Compose configuration.
+- GitHub Actions workflow.
+- Frontend deployment to Google Cloud Run.
+- Project documentation in Confluence.
+- Project planning and task tracking in Jira.
 
-**Status:** MVP completed. [Update this to describe the current state of the deployment.]
+### Future Improvements
 
-**Completed**
-- React frontend and Node.js/Express backend
-- Create, view, and search recipes
-- Docker containerization and Docker Compose
-- Backend tests and frontend unit tests
-- GitHub Actions CI/CD pipeline
-- Cloud Run deployment attempt, with the live URL above
-- Git workflow with feature branches and pull requests
+- Complete and verify the backend automated test suite.
+- Add AI-powered recipe recommendations.
+- Add recipe editing and deletion through the frontend.
+- Improve database persistence and deployment configuration.
+- Add user accounts and favorites.
+- Expand frontend component testing.
+- Improve the mobile user experience.
 
-**Roadmap**
-- AI-powered recipe recommendations
-- Edit and delete recipes from the interface
-- Persistent database storage
-- Component-level frontend tests
-- User accounts, favorites, and ratings
-- Improved UI and mobile layout
+## 15. Project Planning and Documentation
 
-## Planning and Documentation
+Jira and Confluence were used to organize and document the project.
 
-- **Jira:** epics, user stories, and sprint planning, with completed work tracked in the board. (https://bmcu.atlassian.net/jira/software/projects/RSA/boards/2/backlog?selectedIssue=RSA-5)
-- **Confluence:** project proposal, progress and decisions, and an AI usage log. (https://bmcu.atlassian.net/wiki/x/EYAH)
+**Jira**
 
-- Deployment verification update.
+Jira was used to create and track project tasks, organize development work, and monitor completion.
+
+https://bmcu.atlassian.net/jira/software/projects/RSA/boards/2/backlog?selectedIssue=RSA-5
+
+**Confluence**
+
+Confluence was used to document the project overview, technical decisions, development progress, challenges, and AI usage.
+
+https://bmcu.atlassian.net/wiki/x/EYAH
+
+---
+
+## Conclusion
+
+The Recipe Sharing Application provided practical experience in building a full-stack web application and using modern software development tools.
+
+Through this project, I gained experience with React, Node.js, Express, Docker, GitHub Actions, Git, Jira, Confluence, and Google Cloud Run. I also learned how to troubleshoot development problems, work with automated workflows, and use AI tools as support during software development.
