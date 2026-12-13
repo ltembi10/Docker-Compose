@@ -46,6 +46,7 @@ The main goal was to build an application where people can share recipes and fin
 - Editing and deleting recipes through the user interface.
 - User accounts and personal profiles.
 - Favorites and recipe ratings.
+- Persistent database storage.
 - Additional frontend component tests.
 
 ## 3. Technology Stack
@@ -54,10 +55,10 @@ The main goal was to build an application where people can share recipes and fin
 |---|---|
 | Frontend | React, Vite, JavaScript, HTML, CSS |
 | Backend | Node.js, Express.js |
-| Database | MongoDB, Mongoose |
+| Data Storage | In-memory JavaScript array |
 | Containers | Docker, Docker Compose, Nginx |
 | CI/CD | GitHub Actions |
-| Cloud | Google Cloud Run |
+| Cloud | Google Cloud Run, Google Artifact Registry |
 | Testing | Jest, Supertest, Vitest |
 | Version Control | Git and GitHub |
 | Project Management | Jira and Confluence |
@@ -170,15 +171,29 @@ The backend provides REST API endpoints for working with recipes.
 
 The API allows the frontend to communicate with the backend and retrieve or submit recipe information.
 
-## 7. Testing
+## 7. Data Storage
 
-Testing was included as part of the project to check application functionality.
+The current backend uses an in-memory JavaScript array to store recipe information.
+
+The application starts with sample recipes, and newly created recipes are added to the array. The backend API uses this data to retrieve, create, and manage recipes.
+
+In-memory storage is suitable for demonstrating the application's functionality, but it has limitations:
+
+- Recipe data is temporary.
+- Newly created recipes can be lost when the backend restarts.
+- Different backend instances do not automatically share the same data.
+
+Persistent database storage is a planned improvement for a future version of the application.
+
+## 8. Testing
+
+Automated testing was included to check application functionality and help identify problems during development.
 
 ### Backend Testing
 
-Jest and Supertest were used to create backend API tests.
+Jest and Supertest are used for backend API testing.
 
-The tests cover areas such as:
+The backend tests cover areas such as:
 - Retrieving recipes.
 - Creating recipes.
 - Validating recipe information.
@@ -187,17 +202,19 @@ The tests cover areas such as:
 - Deleting recipes.
 - Checking the health endpoint.
 
-**Testing limitation:** The backend test suite encountered a MongoDB connection issue when running through Jest. Although the tests were created, I was unable to resolve the connection issue and fully verify that the complete backend test suite passed before submission.
-
 ### Frontend Testing
 
-Vitest was used for frontend unit testing.
+Vitest is used for frontend unit testing.
 
 The project includes:
 - Six unit tests for the recipe search function.
 - Utility-function tests for recipe validation and cooking time formatting.
 
-Component-level tests for the main React application were not completed.
+Component-level tests for the main React application are a possible future improvement.
+
+### Testing Results
+
+The latest GitHub Actions test job passes, confirming that the configured automated test stage completes successfully.
 
 ### Testing Commands
 
@@ -215,7 +232,7 @@ cd frontend
 npm test
 ```
 
-## 8. Docker and Containerization
+## 9. Docker and Containerization
 
 Docker was used to package the frontend and backend into separate containers.
 
@@ -235,13 +252,13 @@ Docker Compose was configured to run the frontend and backend services together.
 
 The project also includes `.dockerignore` files to prevent unnecessary files from being included in the Docker images.
 
-## 9. CI/CD Pipeline
+## 10. CI/CD Pipeline
 
 A GitHub Actions workflow was created in:
 
 `.github/workflows/deploy.yml`
 
-The workflow is designed to automate parts of the testing, building, and deployment process.
+The workflow automates parts of the testing, building, and deployment process.
 
 The pipeline includes:
 
@@ -249,32 +266,42 @@ The pipeline includes:
 2. Setting up the Node.js environment.
 3. Installing project dependencies.
 4. Running the configured frontend and backend tests.
-5. Building and deploying application services to Google Cloud Run when the required conditions are met.
+5. Building Docker images.
+6. Pushing images to Google Artifact Registry.
+7. Deploying application services to Google Cloud Run.
 
-The deployment workflow uses GitHub repository secrets for Google Cloud authentication and configuration.
+The workflow uses GitHub repository secrets for Google Cloud authentication and configuration.
 
-The backend testing issue described in the Testing section means the complete automated test and deployment process was not fully verified in the final project state.
+### Current Deployment Issue
 
-## 10. Google Cloud Deployment
+The latest automated test job passes. However, the deployment process is currently blocked by a Google Cloud Artifact Registry permission error.
 
-Google Cloud Run was used to host the application.
+The GitHub Actions service account needs the appropriate permissions to push container images to Artifact Registry.
 
-The project includes separate deployment configurations for the frontend and backend.
+The required permission is provided through the **Artifact Registry Writer** IAM role.
+
+Resolving this permission issue is the remaining step needed to complete and verify the automated deployment workflow.
+
+## 11. Google Cloud Deployment
+
+Google Cloud Run is used to host the application.
 
 The frontend is deployed and accessible online:
 
-**Live Frontend:**
+**Live Application:**
 
 https://recipe-frontend-856415311400.us-central1.run.app
 
-The project also includes Cloud Build configuration files:
+The project includes separate deployment configuration files for the backend and frontend:
 
 - `cloudbuild-backend.yaml`
 - `cloudbuild-frontend.yaml`
 
-These files support the cloud build and deployment configuration.
+The application demonstrates how a containerized web application can be deployed using Google Cloud services.
 
-## 11. Git and GitHub Workflow
+The automated deployment workflow still requires the Artifact Registry permission issue described in the CI/CD section to be resolved.
+
+## 12. Git and GitHub Workflow
 
 Git and GitHub were used to manage the source code and track development changes.
 
@@ -293,7 +320,7 @@ Examples of development branches included:
 - `fix/backend-test-import-path`
 - `docs/readme-update`
 
-## 12. AI-Assisted Development
+## 13. AI-Assisted Development
 
 AI tools were used during development to help with planning, understanding errors, reviewing code, and improving the application.
 
@@ -314,7 +341,7 @@ AI suggestions were reviewed and adjusted during development. Changes were check
 
 AI tools made it easier to understand unfamiliar technologies and work through development problems. However, not every suggestion worked immediately. I still needed to check file paths, review error messages, make changes, and test the application myself.
 
-## 13. Challenges and Lessons Learned
+## 14. Challenges and Lessons Learned
 
 Several challenges came up during the development process.
 
@@ -324,14 +351,15 @@ Several challenges came up during the development process.
 | Incorrect configuration file names | Check file names and locations carefully. |
 | CI/CD workflow problems | Separate testing and deployment steps and check when each should run. |
 | Docker configuration | Keep Dockerfiles and `.dockerignore` files in the correct folders. |
-| Backend testing issues | Read error messages carefully and investigate database connection problems. |
+| Artifact Registry permissions | Configure the correct IAM permissions for automated image uploads. |
+| In-memory storage | Understand the limitations of temporary storage and the need for a persistent database. |
 | Git workflow | Use feature branches and descriptive commits to organize changes. |
 
-The project helped improve my understanding of full-stack development, debugging, containerization, automated workflows, and cloud deployment.
+The project helped improve my understanding of full-stack development, debugging, containerization, automated workflows, cloud deployment, and project management.
 
-## 14. Project Status and Future Improvements
+## 15. Project Status and Future Improvements
 
-**Current Status:** The main application features have been developed, and the frontend is deployed and accessible through Google Cloud Run.
+**Current Status:** The main application features have been developed, and the frontend is deployed and accessible through Google Cloud Run. The latest automated test job passes. The GitHub Actions deployment process still requires the Artifact Registry permission issue to be resolved.
 
 ### Completed
 
@@ -340,23 +368,25 @@ The project helped improve my understanding of full-stack development, debugging
 - Recipe creation and viewing.
 - Recipe search by name and ingredient.
 - Backend API endpoints.
+- In-memory recipe storage.
 - Dockerfiles and Docker Compose configuration.
-- GitHub Actions workflow.
+- GitHub Actions testing workflow.
 - Frontend deployment to Google Cloud Run.
+- Git workflow with feature branches and pull requests.
 - Project documentation in Confluence.
 - Project planning and task tracking in Jira.
 
 ### Future Improvements
 
-- Complete and verify the backend automated test suite.
+- Resolve the Artifact Registry permission issue and verify automated deployment.
+- Add persistent database storage.
 - Add AI-powered recipe recommendations.
 - Add recipe editing and deletion through the frontend.
-- Improve database persistence and deployment configuration.
 - Add user accounts and favorites.
 - Expand frontend component testing.
 - Improve the mobile user experience.
 
-## 15. Project Planning and Documentation
+## 16. Project Planning and Documentation
 
 Jira and Confluence were used to organize and document the project.
 
@@ -364,13 +394,15 @@ Jira and Confluence were used to organize and document the project.
 
 Jira was used to create and track project tasks, organize development work, and monitor completion.
 
-https://bmcu.atlassian.net/jira/software/projects/RSA/boards/2/backlog?selectedIssue=RSA-5
+[Jira Project Board](https://bmcu.atlassian.net/jira/software/projects/RSA/boards/2/backlog?selectedIssue=RSA-5)
 
 **Confluence**
 
 Confluence was used to document the project overview, technical decisions, development progress, challenges, and AI usage.
 
-https://bmcu.atlassian.net/wiki/x/EYAH
+[Confluence Project Documentation](https://bmcu.atlassian.net/wiki/x/EYAH)
+
+These tools helped organize the project and provide a record of the development process for sprint review.
 
 ---
 
@@ -378,4 +410,4 @@ https://bmcu.atlassian.net/wiki/x/EYAH
 
 The Recipe Sharing Application provided practical experience in building a full-stack web application and using modern software development tools.
 
-Through this project, I gained experience with React, Node.js, Express, Docker, GitHub Actions, Git, Jira, Confluence, and Google Cloud Run. I also learned how to troubleshoot development problems, work with automated workflows, and use AI tools as support during software development.
+Through this project, I gained experience with React, Node.js, Express, Docker, GitHub Actions, Git, Jira, Confluence, and Google Cloud Run. I also learned how to troubleshoot development problems, work with automated workflows, configure cloud permissions, and use AI tools as support during software development.
